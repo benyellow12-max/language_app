@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch in Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "file": "${workspaceFolder}/index.html",
+      "runtimeExecutable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "runtimeArgs": ["--user-data-dir=${workspaceFolder}/.vscode/chrome-debug"],
+      "sourceMaps": true
+    },
+    {
+      "name": "Launch in Chrome (x86)",
+      "type": "chrome",
+      "request": "launch",
+      "file": "${workspaceFolder}/index.html",
+      "runtimeExecutable": "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+      "runtimeArgs": ["--user-data-dir=${workspaceFolder}/.vscode/chrome-debug"],
+      "sourceMaps": true
+    },
+    {
+      "name": "Launch in Edge",
+      "type": "msedge",
+      "request": "launch",
+      "file": "${workspaceFolder}/index.html"
+    }
+  ]
+}
+

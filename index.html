@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"></html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Language Evolution Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Language Evolution Simulator</h1>
+      <p>Enter words with pronunciations, select generations, and see simulated sound changes.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Input Words</h2>
+      <div class="row">
+        <label for="generations">Generations</label>
+        <input id="generations" type="number" min="1" max="100" value="5" />
+      </div>
+      <div class="row">
+        <label for="rules">Sound Change Rules (optional)</label>
+        <select id="rules">
+          <option value="default">Default (common shifts)</option>
+          <option value="lenition">Lenition-heavy</option>
+          <option value="vowel-shift">Vowel shift-heavy</option>
+          <option value="custom">Custom (from below)</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="customRules">Custom Rules (one per line)</label>
+        <textarea id="customRules" rows="6" placeholder="Example: p > f / _#"></textarea>
+        <small>Format: X &gt; Y / ENV. Use _ for the target position, # for word boundaries.</small>
+      </div>
+
+      <div class="row">
+        <label for="genders">Possible Genders (comma-separated)</label>
+        <input id="genders" type="text" value="masculine, feminine, neuter, animate, inanimate" />
+        <small>List all genders your language can have. Words can shift between these.</small>
+      </div>
+
+      <div class="row">
+        <label for="splitChance">Split Chance (%)</label>
+        <input id="splitChance" type="number" min="0" max="100" value="45" />
+        <small>Probability that a word with multiple meanings splits into separate words (0-100%).</small>
+      </div>
+
+      <div class="row">
+        <label for="mergeMultiplier">Merge Multiplier</label>
+        <input id="mergeMultiplier" type="number" min="0" max="2" step="0.1" value="1.0" />
+        <small>Adjusts merge probability (0.5 = half as likely, 1.5 = 50% more likely, etc.).</small>
+      </div>
+
+      <div class="row">
+        <label for="scriptSelect">Writing System</label>
+        <select id="scriptSelect">
+          <optgroup label="Modern Scripts">
+            <option value="latin">Latin</option>
+            <option value="cyrillic">Cyrillic</option>
+            <option value="greek">Greek</option>
+            <option value="arabic">Arabic</option>
+            <option value="hebrew">Hebrew</option>
+            <option value="devanagari">Devanagari</option>
+            <option value="georgian">Georgian</option>
+            <option value="armenian">Armenian</option>
+            <option value="thai">Thai</option>
+            <option value="korean">Korean (Hangul)</option>
+            <option value="hiragana">Japanese (Hiragana)</option>
+            <option value="pinyin">Chinese (Pinyin)</option>
+            <option value="coptic">Coptic</option>
+          </optgroup>
+          <optgroup label="Ancient Scripts">
+            <option value="elder_futhark">Elder Futhark (Runes)</option>
+            <option value="younger_futhark">Younger Futhark (Runes)</option>
+            <option value="anglo_saxon">Anglo-Saxon Runes</option>
+            <option value="ogham">Ogham (Celtic)</option>
+            <option value="gothic">Gothic</option>
+          </optgroup>
+          <optgroup label="Other">
+            <option value="ipa">IPA (Phonetic)</option>
+          </optgroup>
+        </select>
+        <small>Spelling is generated phonetically from pronunciation using the selected script.</small>
+      </div>
+
+      <div class="row">
+        <label for="wordInput">Words + IPA + Lemma Word + Meaning + POS + Inflection Type + Gender + Layer</label>
+        <textarea id="wordInput" rows="10" placeholder="Example:\nchapel | ˈt͡ʃæp.əl | chapel | chapel,church | noun | base | neuter | substrate\nchapels | ˈt͡ʃæp.əlz | chapel | chapel,church | noun | plural | neuter | substrate\nwater | ˈwɔ.tər | water | water,river | noun | base | neuter | superstrate\nwaters | ˈwɔ.tərz | water | water,river | noun | plural | neuter | superstrate"></textarea>
+        <small>Format per line: word | ipa | lemma-word (groups variants) | meaning (comma-separated for multiple) | pos | inflection-type (base/plural/past/etc) | gender | layer.</small>
+      </div>
+      <div class="actions">
+        <button id="simulate">Simulate Evolution</button>
+        <button id="clear">Clear</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Results</h2>
+      <div id="results" class="results"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
